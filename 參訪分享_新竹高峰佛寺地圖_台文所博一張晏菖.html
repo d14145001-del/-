@@ -1,0 +1,1164 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新竹高峰路寺院叢林與佛學院地景</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=ZCOOL+XiaoWei&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3e6c8;
+  --paper-light:#faf2dc;
+  --paper-dark:#e8d8b2;
+  --ink:#2c1e10;
+  --ink-soft:#4a3a26;
+  --ink-light:#7a6644;
+  --sepia:#8a7456;
+  --water:#9ab4c6;
+  --hill:#c4a878;
+  --tomb:#d8c8a0;
+  --road:#6b5840;
+  --red:#9d2e26;
+  --green:#2e5c3e;
+  --blue:#1d3a5f;
+  --gold:#b88840;
+  --rule:#a08a64;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  height:100%;
+  font-family:"Noto Serif TC",serif;
+  color:var(--ink);
+  background:var(--paper);
+  overflow:hidden;
+}
+body{
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(120,90,50,.04) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(120,90,50,.05) 0%, transparent 40%),
+    repeating-linear-gradient(45deg, transparent 0 2px, rgba(80,55,20,.012) 2px 4px);
+}
+.app{
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  height:100vh;
+}
+/* Header */
+header{
+  padding:18px 36px 14px;
+  border-bottom:1px double var(--rule);
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:24px;
+  background:linear-gradient(to bottom, rgba(0,0,0,.02), transparent);
+}
+header .titleblock{display:flex;align-items:baseline;gap:18px}
+header h1{
+  font-family:"Noto Serif TC", serif;
+  font-size:32px;
+  font-weight:400;
+  letter-spacing:.12em;
+  color:var(--ink);
+}
+header .sub{
+  font-family:"Noto Serif TC",serif;
+  font-size:13px;
+  letter-spacing:.3em;
+  color:var(--ink-light);
+  padding-left:14px;
+  border-left:1px solid var(--rule);
+}
+header .meta{
+  font-family:"Cormorant Garamond","Noto Serif TC",serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--ink-light);
+  text-align:right;
+}
+header .meta .zh{
+  font-style:normal;
+  font-family:"Noto Serif TC",serif;
+  letter-spacing:.2em;
+}
+
+/* Main */
+main{
+  position:relative;
+  overflow:hidden;
+}
+.map-wrap{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px 10px 10px;
+}
+svg.map{
+  width:100%;
+  height:100%;
+}
+
+/* Controls */
+.controls{
+  position:absolute;
+  top:20px;
+  left:36px;
+  background:rgba(243,230,200,.94);
+  border:1px solid var(--rule);
+  padding:14px 18px 12px;
+  font-size:12px;
+  letter-spacing:.05em;
+  z-index:5;
+  backdrop-filter:blur(2px);
+  max-width:265px;
+  box-shadow:2px 2px 8px rgba(60,40,20,.06);
+}
+.controls h3{
+  font-family:"Noto Serif TC", serif;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.3em;
+  margin-bottom:6px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--rule);
+  color:var(--ink-soft);
+}
+.controls .legend-sub{
+  font-size:10.5px;
+  letter-spacing:.15em;
+  color:var(--ink-light);
+  margin-bottom:6px;
+  font-style:italic;
+  line-height:1.4;
+}
+.controls .toggle{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:6px 0;
+  cursor:pointer;
+  user-select:none;
+  font-family:"Noto Serif TC",serif;
+  color:var(--ink-soft);
+  transition:color .2s;
+  font-size:13px;
+  letter-spacing:.08em;
+  font-weight:600;
+}
+.controls .toggle:hover{color:var(--ink)}
+.controls .toggle.off{opacity:.35}
+.controls .toggle.off .swatch-dot::after{opacity:0}
+.controls .swatch-dot{
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  flex-shrink:0;
+  background:var(--paper-light);
+  position:relative;
+  display:inline-block;
+}
+.controls .swatch-dot::after{
+  content:"";
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  transition:opacity .2s;
+}
+.controls .swatch-dot.red{border:2.5px solid var(--red)}
+.controls .swatch-dot.red::after{background:var(--red)}
+.controls .swatch-dot.green{border:2.5px solid var(--green)}
+.controls .swatch-dot.green::after{background:var(--green)}
+.controls .swatch-dot.blue{border:2.5px solid var(--blue)}
+.controls .swatch-dot.blue::after{background:var(--blue)}
+.toggle-label{display:flex;flex-direction:column;gap:1px}
+.toggle-desc{
+  font-size:10px;
+  letter-spacing:.1em;
+  color:var(--ink-light);
+  font-weight:400;
+  font-style:italic;
+}
+
+.tour-controls{
+  position:absolute;
+  top:20px;
+  right:36px;
+  display:flex;
+  gap:8px;
+  z-index:5;
+}
+.tour-controls button{
+  font-family:"Noto Serif TC",serif;
+  font-size:13px;
+  letter-spacing:.2em;
+  padding:8px 18px;
+  background:var(--paper);
+  border:1px solid var(--ink-soft);
+  color:var(--ink-soft);
+  cursor:pointer;
+  transition:all .2s;
+}
+.tour-controls button:hover{
+  background:var(--ink-soft);
+  color:var(--paper);
+}
+.tour-controls button.active{
+  background:var(--red);
+  color:var(--paper-light);
+  border-color:var(--red);
+}
+
+/* Map SVG styling */
+.map text{
+  font-family:"Noto Serif TC",serif;
+  fill:var(--ink-soft);
+  user-select:none;
+}
+.label-mountain{
+  font-size:24px;
+  letter-spacing:.4em;
+  fill:var(--sepia);
+  font-weight:600;
+}
+.label-water{
+  font-size:22px;
+  letter-spacing:.3em;
+  fill:#5a7a8c;
+  font-style:italic;
+  font-weight:500;
+}
+.label-road{
+  font-size:19px;
+  letter-spacing:.25em;
+  fill:var(--road);
+  font-weight:600;
+}
+.label-area{
+  font-size:17px;
+  letter-spacing:.4em;
+  fill:#8a7050;
+  opacity:.78;
+}
+.label-temple{
+  font-size:18px;
+  letter-spacing:.15em;
+  fill:var(--ink);
+  font-weight:600;
+}
+.label-temple-major{
+  font-size:24px;
+  font-weight:700;
+  letter-spacing:.25em;
+}
+.temple-marker{cursor:pointer}
+.temple-marker:hover .marker-ring{opacity:1;stroke-width:2.8}
+.marker-ring{
+  fill:none;
+  stroke:var(--gold);
+  stroke-width:1.8;
+  opacity:0;
+  transition:opacity .2s, stroke-width .2s;
+}
+.temple-marker.is-active .marker-ring{
+  opacity:1;
+  stroke:var(--gold);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{stroke-width:1.8}
+  50%{stroke-width:3}
+}
+
+/* Modal backdrop */
+.panel-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(40,25,15,.55);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s;
+  z-index:40;
+}
+.panel-backdrop.open{opacity:1;pointer-events:auto}
+
+/* Detail panel as centered modal */
+.panel{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(.96);
+  width:88vw;
+  height:88vh;
+  max-width:1180px;
+  max-height:920px;
+  background:var(--paper-light);
+  border:1px double var(--rule);
+  box-shadow:0 32px 80px rgba(40,25,10,.45), 0 0 0 1px rgba(0,0,0,.04);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s, transform .35s cubic-bezier(.6,.05,.3,1);
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+}
+.panel.open{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+  pointer-events:auto;
+}
+.panel-header{
+  padding:32px 56px 22px;
+  border-bottom:1px double var(--rule);
+  position:relative;
+  flex-shrink:0;
+}
+.panel-close{
+  position:absolute;
+  top:22px;
+  right:28px;
+  background:none;
+  border:1px solid var(--ink-light);
+  width:36px;
+  height:36px;
+  font-size:18px;
+  color:var(--ink-soft);
+  cursor:pointer;
+  font-family:serif;
+  transition:all .2s;
+  border-radius:50%;
+}
+.panel-close:hover{background:var(--ink-soft);color:var(--paper)}
+.panel-tag{
+  display:inline-block;
+  font-family:"Noto Serif TC", serif;
+  font-size:12px;
+  letter-spacing:.3em;
+  color:var(--ink-light);
+  margin-bottom:10px;
+  font-weight:500;
+}
+.panel-title{
+  font-family:"Noto Serif TC", serif;
+  font-size:38px;
+  font-weight:500;
+  letter-spacing:.2em;
+  color:var(--ink);
+  margin-bottom:12px;
+  line-height:1.2;
+}
+.panel-subtitle{
+  font-size:14px;
+  letter-spacing:.1em;
+  color:var(--ink-light);
+  line-height:1.7;
+}
+.panel-subtitle span{padding-right:16px;border-right:1px solid var(--rule);margin-right:16px}
+.panel-subtitle span:last-child{border:none}
+.panel-body{
+  padding:30px 56px 50px;
+  overflow-y:auto;
+  flex:1;
+  scrollbar-width:thin;
+  scrollbar-color:var(--ink-light) transparent;
+}
+.panel-body::-webkit-scrollbar{width:6px}
+.panel-body::-webkit-scrollbar-thumb{background:var(--ink-light);border-radius:3px}
+.panel-section{
+  margin-bottom:28px;
+  padding-bottom:26px;
+  border-bottom:1px dashed var(--rule);
+}
+.panel-section:last-child{border:none;padding-bottom:0}
+.panel-section h4{
+  font-family:"Noto Serif TC", serif;
+  font-size:17px;
+  letter-spacing:.4em;
+  font-weight:600;
+  color:var(--ink-soft);
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.panel-section h4::before{
+  content:"";
+  display:inline-block;
+  width:18px;
+  height:1.5px;
+  background:var(--ink-soft);
+}
+.panel-section p{
+  font-size:15.5px;
+  line-height:1.95;
+  color:var(--ink-soft);
+  text-align:justify;
+  margin-bottom:12px;
+}
+.panel-section p:last-child{margin-bottom:0}
+.panel-section .accent{
+  background:linear-gradient(to bottom, transparent 60%, rgba(184,136,64,.2) 60%);
+  font-weight:500;
+  color:var(--ink);
+}
+.panel-section.highlight{
+  background:rgba(184,136,64,.08);
+  padding:16px 18px;
+  border-radius:0;
+  border-left:3px solid var(--gold);
+  border-bottom:none;
+  margin-bottom:24px;
+}
+.panel-section.highlight h4{color:var(--ink)}
+.panel-section.highlight p{color:var(--ink)}
+.photo-placeholder{
+  margin:12px 0;
+  padding:32px 16px;
+  border:1px dashed var(--ink-light);
+  text-align:center;
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--ink-light);
+  letter-spacing:.1em;
+  background:
+    linear-gradient(45deg, transparent 48%, var(--paper-dark) 48% 52%, transparent 52%),
+    var(--paper-dark);
+  background-size:8px 8px,100% 100%;
+  background-blend-mode:multiply;
+}
+.photo-caption{
+  font-size:11px;
+  color:var(--ink-light);
+  text-align:center;
+  letter-spacing:.1em;
+  margin-top:4px;
+  font-style:italic;
+}
+
+/* Timeline */
+footer{
+  border-top:1px double var(--rule);
+  padding:14px 36px 16px;
+  background:linear-gradient(to top, rgba(0,0,0,.02), transparent);
+  flex-shrink:0;
+}
+.timeline-label{
+  font-family:"Noto Serif TC", serif;
+  font-size:11px;
+  letter-spacing:.35em;
+  color:var(--ink-light);
+  margin-bottom:8px;
+}
+.timeline{
+  position:relative;
+  height:78px;
+  margin:0 14px;
+}
+.timeline-axis{
+  position:absolute;
+  top:39px;
+  left:0;
+  right:0;
+  height:1px;
+  background:var(--ink-light);
+}
+.timeline-axis::before,.timeline-axis::after{
+  content:"";
+  position:absolute;
+  top:-3px;
+  width:1px;
+  height:7px;
+  background:var(--ink-light);
+}
+.timeline-axis::before{left:0}
+.timeline-axis::after{right:0}
+.timeline-year-bookend{
+  position:absolute;
+  top:46px;
+  font-family:"Cormorant Garamond",serif;
+  font-size:12px;
+  color:var(--ink-light);
+}
+.timeline-year-bookend.left{left:-4px}
+.timeline-year-bookend.right{right:-4px}
+.timeline-event{
+  position:absolute;
+  width:120px;
+  margin-left:-60px;
+  cursor:pointer;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.timeline-event.below{
+  top:39px;
+}
+.timeline-event.above{
+  bottom:39px;
+  justify-content:flex-end;
+}
+.timeline-event .tick{
+  width:1px;
+  height:10px;
+  background:var(--ink-soft);
+}
+.timeline-event .dot{
+  width:8px;
+  height:8px;
+  background:var(--paper);
+  border:1.5px solid var(--ink-soft);
+  border-radius:50%;
+  transition:all .2s;
+}
+.timeline-event.below .tick{order:0}
+.timeline-event.below .dot{order:1;margin-top:-1px}
+.timeline-event.below .meta{order:2;margin-top:3px}
+.timeline-event.above .meta{order:0;margin-bottom:3px}
+.timeline-event.above .tick{order:1}
+.timeline-event.above .dot{order:2;margin-top:-1px}
+.timeline-event[data-temple="lingyin"] .dot{border-color:var(--red)}
+.timeline-event[data-temple="fayuan"] .dot{border-color:var(--green)}
+.timeline-event[data-temple="fuyan"] .dot{border-color:var(--blue);background:var(--blue)}
+.timeline-event[data-temple="yitung"] .dot{border-color:var(--blue)}
+.timeline-event:hover .dot{transform:scale(1.5)}
+.timeline-event .year{
+  font-family:"Cormorant Garamond",serif;
+  font-size:13px;
+  color:var(--ink);
+  line-height:1.1;
+}
+.timeline-event .desc{
+  font-size:10px;
+  color:var(--ink-light);
+  letter-spacing:.05em;
+  line-height:1.2;
+  margin-top:1px;
+}
+
+/* responsive */
+@media (max-width:900px){
+  header h1{font-size:22px}
+  header .sub{display:none}
+  .controls{max-width:170px;font-size:11px}
+  .panel{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <div class="titleblock">
+    <h1>新竹高峰路寺院叢林與佛學院地景</h1>
+    <span class="sub">台文所博一　張晏菖</span>
+  </div>
+  <div class="meta">
+    <div class="zh">參訪心得</div>
+    <div>Field Notes &middot; Spring 2026</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Controls: temple shortcuts -->
+  <div class="controls">
+    <h3>重點寺院</h3>
+    <div class="legend-sub">　點擊開啟簡介</div>
+    <div class="toggle" data-line="red">
+      <span class="swatch-dot red"></span>
+      <span class="toggle-label">
+        <span>靈隱寺</span>
+        <span class="toggle-desc">感化堂　收容辦學</span>
+      </span>
+    </div>
+    <div class="toggle" data-line="green">
+      <span class="swatch-dot green"></span>
+      <span class="toggle-label">
+        <span>法源講寺</span>
+        <span class="toggle-desc">天台斌宗　自立辦學</span>
+      </span>
+    </div>
+    <div class="toggle" data-line="blue">
+      <span class="swatch-dot blue"></span>
+      <span class="toggle-label">
+        <span>福嚴精舍</span>
+        <span class="toggle-desc">壹同寺　印順系統</span>
+      </span>
+    </div>
+  </div>
+
+
+
+  <div class="map-wrap">
+    <svg class="map" viewBox="0 0 1600 820" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <pattern id="paperdots" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r=".4" fill="#8a7456" opacity=".15"/>
+        </pattern>
+        <pattern id="hillhatch" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#8a7456" stroke-width=".55" opacity=".32"/>
+        </pattern>
+        <pattern id="tombhatch" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#7a5e3a" stroke-width=".45" opacity=".24"/>
+        </pattern>
+        <!-- water reflection gradient -->
+        <linearGradient id="lake-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b8cdd9" stop-opacity=".55"/>
+          <stop offset="50%" stop-color="#9ab4c6" stop-opacity=".5"/>
+          <stop offset="100%" stop-color="#7e9bb0" stop-opacity=".5"/>
+        </linearGradient>
+        <!-- subtle hill shading -->
+        <radialGradient id="hill-shade" cx="50%" cy="40%" r="80%">
+          <stop offset="0%" stop-color="#d4bc8a" stop-opacity=".25"/>
+          <stop offset="100%" stop-color="#8a7456" stop-opacity=".05"/>
+        </radialGradient>
+        <!-- drop-shadow filter for temple markers -->
+        <filter id="pin-shadow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="2.5"/>
+          <feOffset dx="0" dy="2.5" result="offsetblur"/>
+          <feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer>
+          <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- paper texture -->
+      <rect width="1600" height="820" fill="url(#paperdots)"/>
+
+      <!-- ============ TOPOGRAPHY ============ -->
+
+      <!-- 第一公墓 (west) -->
+      <path d="M40,370 Q30,475 70,580 Q120,665 215,668 Q290,648 310,565 Q300,460 245,375 Q160,335 85,348 Q40,370 40,370 Z" 
+            fill="url(#tombhatch)" opacity=".7"/>
+      <path d="M40,370 Q30,475 70,580 Q120,665 215,668 Q290,648 310,565 Q300,460 245,375 Q160,335 85,348 Q40,370 40,370 Z" 
+            fill="#d8c8a0" opacity=".15"/>
+      <text class="label-area" x="170" y="510" transform="rotate(-12, 170, 510)">第　一　公　墓</text>
+
+      <!-- 十八尖山 → 古奇峰 continuous ridge with subtle shading -->
+      <path d="M200,55 Q360,50 540,90 Q740,140 920,210 Q1100,290 1280,380 Q1410,470 1455,580 Q1430,650 1360,625 Q1280,540 1190,440 Q1060,340 920,260 Q740,190 560,160 Q400,145 280,150 Q220,140 195,90 Q205,60 200,55 Z"
+            fill="url(#hillhatch)" opacity=".55"/>
+      <path d="M200,55 Q360,50 540,90 Q740,140 920,210 Q1100,290 1280,380 Q1410,470 1455,580 Q1430,650 1360,625 Q1280,540 1190,440 Q1060,340 920,260 Q740,190 560,160 Q400,145 280,150 Q220,140 195,90 Q205,60 200,55 Z"
+            fill="url(#hill-shade)"/>
+      <!-- contour: mid elevation -->
+      <path d="M270,90 Q420,95 580,135 Q750,185 920,260 Q1080,340 1220,440 Q1320,520 1370,590"
+            stroke="#8a7456" stroke-width=".9" fill="none" opacity=".5"/>
+      <!-- contour: high elevation -->
+      <path d="M350,120 Q510,130 660,170 Q820,225 970,300 Q1100,380 1220,470"
+            stroke="#8a7456" stroke-width=".7" fill="none" opacity=".4" stroke-dasharray="3,3"/>
+      <!-- contour: highest ridge line -->
+      <path d="M450,150 Q610,170 760,215 Q900,270 1030,340"
+            stroke="#8a7456" stroke-width=".6" fill="none" opacity=".35" stroke-dasharray="2,3"/>
+      <!-- 古奇峰 peak emphasis -->
+      <circle cx="1350" cy="505" r="8" fill="none" stroke="#8a7456" stroke-width="1.3" opacity=".55"/>
+      <circle cx="1350" cy="505" r="3.5" fill="#8a7456" opacity=".7"/>
+
+      <!-- mountain labels -->
+      <text class="label-mountain" x="560" y="200" transform="rotate(-3, 560, 200)">十　八　尖　山</text>
+      <text class="label-mountain" x="1350" y="545" text-anchor="middle">古奇峰</text>
+
+      <!-- ============ WATER ============ -->
+
+      <!-- 客雅溪 (winding from 青草湖 NW) -->
+      <path d="M720,720 Q620,670 530,615 Q430,555 320,500 Q200,445 90,400 Q40,385 10,378"
+            stroke="#9ab4c6" stroke-width="4" fill="none" opacity=".75"/>
+      <!-- subtle highlight along river -->
+      <path d="M720,720 Q620,670 530,615 Q430,555 320,500 Q200,445 90,400 Q40,385 10,378"
+            stroke="#cfdbe5" stroke-width="1.2" fill="none" opacity=".6"/>
+      <text class="label-water" x="320" y="520" transform="rotate(-22, 320, 520)">客　雅　溪</text>
+
+      <!-- 青草湖 with reflection -->
+      <path d="M660,720 Q630,770 685,795 Q780,810 880,800 Q990,795 1060,780 Q1095,762 1080,728 Q1035,712 935,706 Q830,702 720,706 Q670,712 660,720 Z" 
+            fill="url(#lake-grad)"/>
+      <!-- lake outline -->
+      <path d="M660,720 Q630,770 685,795 Q780,810 880,800 Q990,795 1060,780 Q1095,762 1080,728 Q1035,712 935,706 Q830,702 720,706 Q670,712 660,720 Z" 
+            stroke="#7a98ad" stroke-width="1.2" fill="none" opacity=".75"/>
+      <!-- subtle ripple lines -->
+      <path d="M780,755 Q830,748 880,755" stroke="#ffffff" stroke-width=".8" fill="none" opacity=".4"/>
+      <path d="M820,775 Q880,768 940,775" stroke="#ffffff" stroke-width=".8" fill="none" opacity=".35"/>
+      <text class="label-water" x="970" y="775" text-anchor="middle">青　草　湖</text>
+
+      <!-- 觀音坪 plateau -->
+      <ellipse cx="610" cy="555" rx="100" ry="46" fill="#e8d8b2" opacity=".32"/>
+      <text class="label-area" x="610" y="624" text-anchor="middle">觀　音　坪</text>
+
+      <!-- ============ ROADS ============ -->
+
+      <!-- 寶山路 -->
+      <path d="M50,285 Q240,272 470,283 Q700,294 920,288 Q1080,283 1230,302" 
+            stroke="#6b5840" stroke-width="2.6" fill="none" opacity=".78"/>
+      <path d="M50,285 Q240,272 470,283 Q700,294 920,288 Q1080,283 1230,302" 
+            stroke="#f3e6c8" stroke-width="1" fill="none" opacity=".55"/>
+      <text class="label-road" x="250" y="268">寶　山　路</text>
+
+      <!-- 高翠路 -->
+      <path d="M490,405 Q660,425 830,435 Q1000,442 1150,438" 
+            stroke="#6b5840" stroke-width="2.6" fill="none" opacity=".78"/>
+      <path d="M490,405 Q660,425 830,435 Q1000,442 1150,438" 
+            stroke="#f3e6c8" stroke-width="1" fill="none" opacity=".55"/>
+      <text class="label-road" x="620" y="422">高　翠　路</text>
+
+      <!-- 高峰路 -->
+      <path d="M1230,302 Q1330,375 1380,475 Q1420,580 1450,680 Q1470,750 1510,800" 
+            stroke="#6b5840" stroke-width="2.6" fill="none" opacity=".78"/>
+      <path d="M1230,302 Q1330,375 1380,475 Q1420,580 1450,680 Q1470,750 1510,800" 
+            stroke="#f3e6c8" stroke-width="1" fill="none" opacity=".55"/>
+      <text class="label-road" x="1485" y="640" transform="rotate(75, 1485, 640)">高　峰　路</text>
+
+      <!-- 明湖路 -->
+      <path d="M430,328 Q425,455 475,560 Q535,660 625,715 Q720,745 805,728" 
+            stroke="#6b5840" stroke-width="2.6" fill="none" opacity=".78"/>
+      <path d="M430,328 Q425,455 475,560 Q535,660 625,715 Q720,745 805,728" 
+            stroke="#f3e6c8" stroke-width="1" fill="none" opacity=".55"/>
+      <text class="label-road" x="463" y="655" transform="rotate(78, 463, 655)">明　湖　路</text>
+
+      <!-- 三六五巷 -->
+      <path d="M505,558 Q575,562 680,580" 
+            stroke="#6b5840" stroke-width="1.4" fill="none" opacity=".6"/>
+      <text class="label-road" x="535" y="548" font-size="14">三六五巷</text>
+
+      <!-- ============ SECONDARY TEMPLE MARKERS ============ -->
+
+      <g class="temple-marker temple-minor" data-id="wanfo">
+        <circle class="marker-ring" cx="245" cy="305" r="20"/>
+        <circle cx="245" cy="305" r="7.5" fill="#4a3a26" filter="url(#pin-shadow)"/>
+        <circle cx="245" cy="305" r="3" fill="#f3e6c8"/>
+        <text class="label-temple" x="245" y="285" text-anchor="middle">萬佛禪寺</text>
+      </g>
+
+      <g class="temple-marker temple-minor" data-id="longquan">
+        <circle class="marker-ring" cx="425" cy="325" r="20"/>
+        <circle cx="425" cy="325" r="7" fill="#4a3a26" filter="url(#pin-shadow)"/>
+        <circle cx="425" cy="325" r="2.5" fill="#f3e6c8"/>
+        <text class="label-temple" x="425" y="354" text-anchor="middle">龍泉寺</text>
+      </g>
+
+      <g class="temple-marker temple-minor" data-id="cuibi">
+        <circle class="marker-ring" cx="800" cy="438" r="20"/>
+        <circle cx="800" cy="438" r="7.5" fill="#4a3a26" filter="url(#pin-shadow)"/>
+        <circle cx="800" cy="438" r="3" fill="#f3e6c8"/>
+        <text class="label-temple" x="800" y="418" text-anchor="middle">翠壁岩寺</text>
+      </g>
+
+      <g class="temple-marker temple-minor" data-id="renguang">
+        <circle class="marker-ring" cx="1215" cy="405" r="20"/>
+        <circle cx="1215" cy="405" r="7" fill="#4a3a26" filter="url(#pin-shadow)"/>
+        <circle cx="1215" cy="405" r="2.5" fill="#f3e6c8"/>
+        <text class="label-temple" x="1215" y="385" text-anchor="middle">仁光寺</text>
+      </g>
+
+      <g class="temple-marker temple-minor" data-id="gufeng">
+        <circle class="marker-ring" cx="1390" cy="560" r="20"/>
+        <circle cx="1390" cy="560" r="7" fill="#4a3a26" filter="url(#pin-shadow)"/>
+        <circle cx="1390" cy="560" r="2.5" fill="#f3e6c8"/>
+        <text class="label-temple" x="1348" y="563" text-anchor="end">古峰寺</text>
+      </g>
+
+      <g class="temple-marker temple-minor" data-id="qingquan">
+        <circle class="marker-ring" cx="1450" cy="640" r="20"/>
+        <circle cx="1450" cy="640" r="7" fill="#4a3a26" filter="url(#pin-shadow)"/>
+        <circle cx="1450" cy="640" r="2.5" fill="#f3e6c8"/>
+        <text class="label-temple" x="1492" y="643">清泉寺</text>
+      </g>
+
+      <g class="temple-marker temple-minor" data-id="putian">
+        <circle class="marker-ring" cx="1418" cy="720" r="20"/>
+        <circle cx="1418" cy="720" r="7" fill="#7a6644" opacity=".8" filter="url(#pin-shadow)"/>
+        <circle cx="1418" cy="720" r="2.5" fill="#f3e6c8"/>
+        <text class="label-temple" x="1376" y="723" text-anchor="end" opacity=".82">普天宮（道）</text>
+      </g>
+
+      <g class="temple-marker temple-minor" data-id="fawang">
+        <circle class="marker-ring" cx="1510" cy="785" r="20"/>
+        <circle cx="1510" cy="785" r="7" fill="#4a3a26" filter="url(#pin-shadow)"/>
+        <circle cx="1510" cy="785" r="2.5" fill="#f3e6c8"/>
+        <text class="label-temple" x="1468" y="788" text-anchor="end">法王寺</text>
+      </g>
+
+      <!-- 壹同寺 -->
+      <g class="temple-marker temple-minor" data-id="yitung">
+        <circle class="marker-ring" cx="680" cy="600" r="22"/>
+        <circle cx="680" cy="600" r="9" fill="#1d3a5f" opacity=".9" filter="url(#pin-shadow)"/>
+        <circle cx="680" cy="600" r="3.5" fill="#f3e6c8"/>
+        <text class="label-temple" x="722" y="604">壹同寺</text>
+      </g>
+
+      <!-- ============ MAIN TEMPLE MARKERS (drawn last) ============ -->
+
+      <g class="temple-marker temple-major" data-id="fuyan">
+        <circle class="marker-ring" cx="570" cy="545" r="38"/>
+        <circle cx="570" cy="545" r="20" fill="#faf2dc" stroke="#1d3a5f" stroke-width="3.5" filter="url(#pin-shadow)"/>
+        <circle cx="570" cy="545" r="8" fill="#1d3a5f"/>
+        <text class="label-temple-major" x="558" y="515" text-anchor="middle" fill="#1d3a5f">福　嚴　精　舍</text>
+      </g>
+
+      <g class="temple-marker temple-major" data-id="fayuan">
+        <circle class="marker-ring" cx="1295" cy="485" r="38"/>
+        <circle cx="1295" cy="485" r="20" fill="#faf2dc" stroke="#2e5c3e" stroke-width="3.5" filter="url(#pin-shadow)"/>
+        <circle cx="1295" cy="485" r="8" fill="#2e5c3e"/>
+        <text class="label-temple-major" x="1295" y="455" text-anchor="middle" fill="#2e5c3e">法　源　講　寺</text>
+      </g>
+
+      <g class="temple-marker temple-major" data-id="lingyin">
+        <circle class="marker-ring" cx="900" cy="755" r="38"/>
+        <circle cx="900" cy="755" r="20" fill="#faf2dc" stroke="#9d2e26" stroke-width="3.5" filter="url(#pin-shadow)"/>
+        <circle cx="900" cy="755" r="8" fill="#9d2e26"/>
+        <text class="label-temple-major" x="900" y="725" text-anchor="middle" fill="#9d2e26">靈　隱　寺</text>
+      </g>
+
+    </svg>
+  </div>
+
+  <!-- modal backdrop -->
+  <div class="panel-backdrop" id="panel-backdrop"></div>
+
+  <!-- detail panel -->
+  <aside class="panel" id="panel">
+    <div class="panel-header">
+      <button class="panel-close" id="panel-close">×</button>
+      <div class="panel-tag" id="panel-tag"></div>
+      <h2 class="panel-title" id="panel-title"></h2>
+      <div class="panel-subtitle" id="panel-subtitle"></div>
+    </div>
+    <div class="panel-body" id="panel-body"></div>
+  </aside>
+
+</main>
+
+<footer>
+  <div class="timeline-label">紀年　Chronology</div>
+  <div class="timeline" id="timeline">
+    <div class="timeline-axis"></div>
+    <span class="timeline-year-bookend left">1920</span>
+    <span class="timeline-year-bookend right">2000</span>
+    <!-- events injected by JS -->
+  </div>
+</footer>
+
+</div>
+
+<script>
+// ============= TEMPLE DATA =============
+const temples = {
+  lingyin: {
+    color: 'red',
+    tag: 'I · 民間辦學的期望與困境',
+    title: '靈隱寺',
+    sub: '<span>明湖路 1135 號</span><span>大正13年（1924）創</span><span>齋堂 → 佛寺</span>',
+    sections: [
+      {
+        title: '沿革',
+        body: '<p>1924 年由鄭保真（明禪）、翁妙全創建感化堂，儒釋混合道場，主祀諸葛亮、配祀釋迦牟尼以納香火。1932 年增建後殿，正式定名「靈隱寺」。1933 年起由日僧佐久間尚孝掛名主持，納入曹洞宗新竹寺佈教網絡。</p><p>戰後初期無上法師接手。1949 年應無上之邀，來台不久的慈航法師將圓光寺台灣佛學院學僧分流至此，旋遭監控已久的調查局逮捕——史稱「<span class="accent">慈航案</span>」，為戰後台灣佛教界首次重大白色恐怖事件。後1955年另有聖德法師（陳師潛）案件發生，使靈隱寺蒙上白恐陰影。</p><p>1957 年獲得印順支持，由續明法師主持「靈隱佛學院」，但辦學持續未久，前後共六年半。無上圓寂後，靈隱寺一度由居士和信徒大會管理，寺院淪為觀光景點。後由明宗法師重振佛寺面貌，但近年其圓寂後整體運作逐漸萎縮，目前以極樂院為運作核心，主辦往生者法會。</p>'
+      },
+      {
+        title: '辦學模式',
+        body: '<p>「<span class="accent">收容來台僧人</span>」——戰後外省渡台僧侶借本省道場辦學，但因戰後政治氛圍與本身組織脆弱而被打斷。靈隱寺的辦學從來只有無上發願，從慈航、大醒至印順，不斷尋求支援但欠缺自有僧人。</p>'
+      },
+      {
+        title: '現況',
+        body: '<p>感化堂與靈隱寺本體年久失修，幾近廢墟。寺內受遊客矚目者，是保存新竹神社移入之石燈籠和手水舍等物件，紀年（昭和年號）與行政名稱（新竹州、新竹神社）遭塗鑿或挖除——是「<span class="accent">去日本化、再中國化</span>」是園區內最直接的威權統治歷史證物。</p>',
+        photo: { src: 'https://i.meee.com.tw/JzjtSUK.jpg', caption: '神社遺構：被鑿去紀元、行政體制等的石燈籠' }
+      },
+      {
+        title: '大醒法師塔',
+        body: '<p>位於園區角落、外壁斑駁的一座小塔，由無上法師為紀念 1952 年圓寂的大醒法師（俗名袁書田，1900-1952，《海潮音》編輯、太虛大師門下）所建。塔銘由<span class="accent">張寬慧撰寫</span>。這座塔的位置與保存狀態，與整體寺院的命運遙相呼應，是沉默的辦學志業紀念物。</p>',
+        photo: { src: 'https://i.meee.com.tw/ygFOqUM.jpg', caption: '大醒法師塔　' }
+      },
+      {
+        title: '參訪過程',
+        body: '<p>未能與住持談話。僅與一般女尼談話。<br> 適逢兩座靈壽塔、靈寶塔整修工程，得見寺院目前以喪葬服務為重心，辦學志願早已無蹤。</p>',
+        highlight: true
+      }
+    ]
+  },
+  
+  fayuan: {
+    color: 'green',
+    tag: 'II · 戰前寺院到佛教藝術據點',
+    title: '法源講寺',
+    sub: '<span>高峰路 236 號</span><span>昭和19年（1944）創</span><span>天台宗→印順</span>',
+    sections: [
+      {
+        title: '沿革',
+        body: '<p>鹿港籍詩僧<span class="accent">斌宗法師</span>（俗姓施，1911-1958）於 1944 年創立。寺址原為日治時期新竹縣知事櫻井勉所建「大觀山館」。</p><p>斌宗 1933 年於寧波天童寺受具足戒，1935 年從觀宗寺寶靜法師學天台教觀，是戰前極少數受中國正規佛教教育的台籍僧人。創辦「<span class="accent">南天台佛學研究院</span>」，是高峰路一帶早期由台籍僧侶創辦的教育機構。</p><p>法脈傳承由斌宗、覺心、仁慧、寬謙，目前由真理住持。</p>'
+      },
+      {
+        title: '辦學模式',
+        body: '<p>「<span class="accent">自立辦學</span>」——台籍僧人自主擁有辦學能量。這是高峰路一帶寺院群中，唯一在戰前已運作的佛學教育機構。戰後至仁慧法師時代，男眾星散，轉為女眾道場至今</p>'
+      },
+      {
+        title: '寬謙法師',
+        body: '<p>寬謙法師（俗名楊漢珩，雕塑家<span class="accent">楊英風之女</span>）依法源寺剃度。然其在當代佛教界的影響力，主要來自長期推廣印順導師思想——講座、出版、整理導師著作不遺餘力。</p><p>於法源寺出家期間，父親因緣際會與印順結識，進而促成父女一同協助福嚴精舍於1986年的重修（設計與監造）。</p>'
+      },
+      {
+        title: '現況',
+        body: '<p>寺院已全面現代化，重視當代藝術設計，日治時期的「大觀山館」及斌宗時期遺構幾乎不可見。大殿內主佛造像風格樸素而有力量，造型與比例與福嚴精舍主佛接近，但尺寸明顯縮小——同出楊英風之手。</p>',
+        photo: { src: 'https://i.meee.com.tw/shWBOdF.jpg', caption: '大殿主佛　' }
+      },
+      {
+        title: '參訪過程',
+        body: '<p>因寺內籌辦水懺，未能與人談話。僅與一女尼談話。</p>',
+        highlight: true
+      }
+    ]
+  },
+
+  fuyan: {
+    color: 'blue',
+    tag: 'III · 自立辦學的典範',
+    title: '福嚴精舍',
+    sub: '<span>明湖路 365 巷 3 號</span><span>民國42年（1953）創</span><span>印順系統</span>',
+    sections: [
+      {
+        title: '沿革',
+        body: '<p>印順導師於 1953 年自香港來台後創立。經費部分來自<span class="accent">南洋華僑護持</span>。建於壹同寺後山觀音坪一甲多山坡地，由壹同寺住持玄深尼師護持選地及主持建築工事。</p><p>來共住修學者，包含戰後渡台第二代漢傳僧侶的主要人物：<span class="accent">演培、續明、印海、常覺、仁俊、妙峰、幻生、隆根、真華、唯慈</span>等。這批學友後來分散至新加坡、菲律賓、美國、加拿大弘法，福嚴成為他們共同的母港。</p><p>1957 年配合壹同寺成立「女眾佛學院」。1969 年福嚴精舍正式升格為「福嚴佛學院」。1986-1991 年由真華法師主導全面改建為現貌——故 1953 年原始建築已不可見。1993年起回歸純男眾學院，與壹同寺男女分別。</p>'
+      },
+      {
+        title: '辦學模式',
+        body: '<p>「<span class="accent">自立辦學</span>」不仰賴官方支持，外省渡台僧侶建立自己的學術社群基地，並與新竹在地寺院密切合作。其重要性不僅在於印順導師本人的學術成就，更在於它孕育並輻射出一個遍及亞太與北美的人脈網絡，是戰後佛教思想發展的陣地之一。</p><p></span></p>'
+      },
+      {
+        title: '楊英風的雲岡大佛',
+        body: '<p>大雄寶殿內主佛由<span class="accent">楊英風所鑄</span>，採銅鑄翻模、取材自大同雲岡石窟第二十窟造型，連背景壁面也仿石窟肌理。隨著真華法師於1986年啟動五年重修，楊英風大佛像於1992年完工，整體樸素而有力量，是楊英風與印順導師結識合作的代表作，也是 20 世紀台灣佛教藝術現代化的案例，另楊也鑄印順導師全身像。</p>',
+        photo: { src: 'https://i.meee.com.tw/4KDI048.jpg', caption: '大雄寶殿主佛　仿雲岡石窟造型' }
+      },
+      {
+        title: '佛學專業的圖書館',
+        body: '<p>圖書館位於大殿一樓，<span class="accent">不採一般中文圖書分類法</span>——而以工具書、經藏、各宗派論著分類；並收藏大量日文、英文佛教典籍。空間與硬體尚未引進自動化：密集書櫃、閱覽與自修空間並存、尚未全面電子化等。</p><p>提供學僧熟悉佛學文獻分類。</p>',
+        photo: { src: 'https://i.meee.com.tw/ZBHncGV.jpg', caption: '圖書館一隅　密集書架與分類' }
+      },
+      {
+        title: '觀音坪：活躍至今的佛學教育場域',
+        body: '<p>觀音坪一甲多的土地上，疊置著壹同寺、福嚴精舍兩個機構。「<span class="accent">福嚴—壹同</span>」目前也緊密交流，合辦院內學術研討會等。</p>',
+        highlight: true
+      },
+      {
+        title: '參訪心得',
+        body: '<p>知客僧光慧法師謙虛且和善。在貿然拜訪下，由其引領參觀了大雄寶殿與圖書館，未打擾教室與廂房。福嚴<span class="accent">至今仍是持續茁壯的教育機構</span>。</p>'
+      }
+    ]
+  },
+
+  yitung: {
+    color: 'blue',
+    tag: '附帶觀察',
+    title: '壹同寺',
+    sub: '<span>明湖路 365 巷 1 號</span><span>光緒18年（1892）齋堂</span><span>1931 改組為佛寺</span>',
+    sections: [
+      {
+        title: '沿革',
+        body: '<p>光緒 18 年（1892）由新竹望族鄭如蘭夫人鄭陳潤所創私人齋堂。1915 年覺明優婆夷（陳林進治）擴建為「一同堂」。1931 年玄深尼師（俗名鄭綉梅）改組為佛寺。1953 年協助印順導師建福嚴精舍。1957 年成立<span class="accent">新竹女眾佛學院</span>（台灣首座正式女眾佛學院）。</p>'
+      },
+      {
+        title: '齋堂—佛寺轉型的活樣本',
+        body: '<p>齋堂時期山門至今保留，大殿則已改建為佛寺樣式。<span class="accent">山門與大殿並存的視覺對比</span>，是觀察「齋堂→佛寺」轉型過程的活樣本——比文獻記載更直接。</p>',
+        photo: { src: 'images/yitung_1.jpg', caption: '齋堂時期山門與佛寺大殿的並置' }
+      }
+    ]
+  },
+
+  cuibi: {
+    color: 'gold',
+    tag: '附帶觀察',
+    title: '翠壁岩寺',
+    sub: '<span>高翠路 6 號</span><span>道光 11 年（1831）始建</span><span>閩南民間佛教</span>',
+    sections: [
+      {
+        title: '沿革',
+        body: '<p>本區<span class="accent">最古老的佛教建築</span>。道光 11 年（1831）始建；光緒 18 年（1892）林暖重建；明治 33 年（1902）杜漢淮、彭任、莊明月增建；昭和 4 年（1929）徐蒼柏募資改建。</p><p>主祀釋迦牟尼佛，屬閩南民間佛教傳統，與戰後辦學運動無直接關聯，但提供了高峰路一帶「在新一波佛學教育潮之前」的在地佛教背景。</p>'
+      },
+      {
+        title: '一個地名的線索',
+        body: '<p>「<span class="accent">高翠路</span>」之名，係由「<span class="accent">高</span>峰路」與「<span class="accent">翠</span>壁岩」合稱而來。可知此寺對該路命名具地標意義——比後來的諸多戰後佛寺都更早扎根於此地。</p>'
+      }
+    ]
+  },
+
+  // minor markers
+  wanfo: { 
+    color:'gold', tag:'附帶觀察', title:'萬佛禪寺', 
+    sub:'<span>寶山路 151 號</span><span>1941年創立，禪宗。</span>', 
+    sections:[
+      {title:'沿革',body:'<p>主祀釋迦牟尼佛。曾為新竹客運「萬佛寺站」設站處，於十八尖山西入口附近，曾是區域內具公共識別度的據點。</p><p>法源寺第三代仁慧法師早年於萬佛禪寺出家，其後兩寺也保持聯絡，反映本地佛寺彼此援護的網絡。</p>'}
+    ]
+  },
+  longquan: { 
+    color:'gold', tag:'附帶觀察', title:'龍泉寺', 
+    sub:'<span>寶山路 188 巷 2 號</span><span>1934年創立，曹洞宗。</span>',
+    sections:[
+      {title:'沿革',body:'<p>主祀釋迦牟尼佛。位於寶山路 188 巷路口，與萬佛禪寺關係密切的女眾道場。</p>'},
+      {title:'參訪心得',body:'<p>短暫停留，未能深入了解。</p>'}
+    ]
+  },
+  gufeng: { 
+    color:'gold', tag:'附帶觀察', title:'古峰寺', 
+    sub:'<span>高峰路 223 號</span><span>1929年創立，曹洞宗。</span>',
+    sections:[
+      {title:'沿革',body:'<p>主祀三寶佛。原稱妙覺禪寺，位於古奇峰南麓、高峰路上，寺名與「古奇峰」地名相應。</p>'},
+      {title:'參訪心得',body:'<p>短暫停留，未能深入了解。</p>'}
+    ]
+  },
+  renguang: { 
+    color:'gold', tag:'附帶觀察', title:'仁光寺', 
+    sub:'<span>高峰路 121 號</span><span>1955年創立。</span>',
+    sections:[
+      {title:'沿革',body:'<p>1955年，仙宮里仙公宮淨法師所建，當初原擬興建盤古廟，尊儒釋道三教合一，後因經費不足，轉售仁光寺。本寺開山祖達航法師，出自碧雲寺（仙宮里），屬曹洞宗。2004年後由常覺法師關門弟子宗遠接手至今，擅長唯識學。</p>'},
+      {title:'參訪心得',body:'<p>與志工交談後，經引介曾與住持宗遠交談。過程中宗遠對2004年接手達航法師法脈並不深談，而問及常覺法師早年事跡（跟隨印順、主持海潮音雜誌），其答以當時年紀太小沒有印象。</p>'}
+    ]
+  },
+  qingquan: { 
+    color:'gold', tag:'附帶觀察', title:'清泉寺', 
+    sub:'<span>高峰路 250 號</span><span>1924年創立，曹洞宗。</span>',
+    sections:[
+      {title:'沿革',body:'<p>於香山一善堂出家真言法師的，來仙宮里創建本寺，初時為一小間寺院，1065年遷至現址、擴建。</p>'},
+      {title:'參訪心得',body:'<p>短暫停留。</p>'}
+    ]
+  },
+  fawang: { 
+    color:'gold', tag:'附帶觀察', title:'法王寺', 
+    sub:'<span>高峰路 506 巷 86 號</span><span>1935年創立，淨土宗。</span>',
+    sections:[
+      {title:'沿革',body:'<p>奉祀三寶佛。達能法師創建於1935年，1968年曾改建。</p>'},
+      {title:'參訪心得',body:'<p>短暫停留。</p>'}
+    ]
+  },
+  putian: { 
+    color:'gold', tag:'地景脈絡', title:'普天宮', 
+    sub:'<span>高峰路 306 巷 66 號</span><span>1967 發起</span><span>道教</span>',
+    sections:[
+      {title:'沿革',body:'<p>1967 年由新竹市議長鄭再傳發起、1975 年竣工，主祀關聖帝君。屬道教大型廟宇。其與古奇峰育樂園的開發，使此區在 1970 年代後形成<span class="accent">宗教—觀光地景</span>。</p>'}
+    ]
+  }
+};
+
+// ============= TIMELINE DATA =============
+const events = [
+  { year: 1892, label: '一同堂前身', temple:'yitung', position: 0.0 },
+  { year: 1924, label: '感化堂創立', temple:'lingyin', position: 0.07 },
+  { year: 1931, label: '壹同寺定名', temple:'yitung', position: 0.14, above:true },
+  { year: 1932, label: '改名靈隱寺', temple:'lingyin', position: 0.18 },
+  { year: 1944, label: '法源講寺創立', temple:'fayuan', position: 0.32, above:true },
+  { year: 1949, label: '慈航案', temple:'lingyin', position: 0.41 },
+  { year: 1952, label: '大醒法師圓寂', temple:'lingyin', position: 0.46, above:true },
+  { year: 1953, label: '福嚴精舍落成', temple:'fuyan', position: 0.50 },
+  { year: 1955, label: '陳師潛案', temple:'lingyin', position: 0.52, above:true },
+  { year: 1957, label: '女眾佛學院', temple:'yitung', position: 0.58, above:true },
+  { year: 1957, label: '靈隱佛學院', temple:'lingyin', position: 0.62 },
+  { year: 1969, label: '福嚴佛學院升格', temple:'fuyan', position: 0.72, above:true },
+  { year: 1986, label: '福嚴重修', temple:'fuyan', position: 0.84 },
+  { year: 1992, label: '楊英風大佛完工', temple:'fuyan', position: 0.88, above:true },
+  { year: 1993, label: '福嚴回歸男眾學院', temple:'fuyan', position: 0.92},
+];
+
+// ============= INTERACTIONS =============
+const panel = document.getElementById('panel');
+const panelBackdrop = document.getElementById('panel-backdrop');
+const panelClose = document.getElementById('panel-close');
+const panelTag = document.getElementById('panel-tag');
+const panelTitle = document.getElementById('panel-title');
+const panelSubtitle = document.getElementById('panel-subtitle');
+const panelBody = document.getElementById('panel-body');
+
+function openTemple(id){
+  const data = temples[id];
+  if(!data) return;
+  
+  document.querySelectorAll('.temple-marker').forEach(m => m.classList.remove('is-active'));
+  const marker = document.querySelector(`.temple-marker[data-id="${id}"]`);
+  if(marker) marker.classList.add('is-active');
+  
+  panelTag.textContent = data.tag || '';
+  panelTitle.textContent = data.title;
+  panelSubtitle.innerHTML = data.sub || '';
+  
+  let bodyHTML = '';
+  for(const section of data.sections){
+    const cls = section.highlight ? 'panel-section highlight' : 'panel-section';
+    bodyHTML += `<div class="${cls}">`;
+    bodyHTML += `<h4>${section.title}</h4>`;
+    bodyHTML += section.body;
+    if(section.photo){
+      if (typeof section.photo === 'object') {
+        bodyHTML += `
+          <div class="photo-container" style="margin: 16px 0;">
+            <img src="${section.photo.src}" style="width:100%; max-width:680px; height:auto; border:1px solid var(--rule); display:block; margin:0 auto;">
+          </div>
+          <div class="photo-caption" style="font-size:12px; color:var(--ink-light); text-align:center; font-style:italic; margin-top:6px;">
+            ${section.photo.caption}
+          </div>`;
+      } else {
+        bodyHTML += `<div class="photo-placeholder">［ 照片置入處 ］</div>`;
+        bodyHTML += `<div class="photo-caption">${section.photo}</div>`;
+      }
+    }
+    bodyHTML += `</div>`;
+  }
+  panelBody.innerHTML = bodyHTML;
+  panelBody.scrollTop = 0;
+  
+  panel.classList.add('open');
+  panelBackdrop.classList.add('open');
+}
+
+function closePanel(){
+  panel.classList.remove('open');
+  panelBackdrop.classList.remove('open');
+  document.querySelectorAll('.temple-marker').forEach(m => m.classList.remove('is-active'));
+}
+
+document.querySelectorAll('.temple-marker').forEach(marker => {
+  marker.addEventListener('click', () => {
+    const id = marker.getAttribute('data-id');
+    openTemple(id);
+  });
+});
+
+panelClose.addEventListener('click', closePanel);
+panelBackdrop.addEventListener('click', closePanel);
+
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape') closePanel();
+});
+
+// Legend → temple shortcuts
+const legendMap = {red:'lingyin', green:'fayuan', blue:'fuyan'};
+document.querySelectorAll('.controls .toggle').forEach(toggle => {
+  toggle.addEventListener('click', () => {
+    const line = toggle.getAttribute('data-line');
+    const templeId = legendMap[line];
+    if(templeId) openTemple(templeId);
+  });
+});
+
+// Build timeline
+const timeline = document.getElementById('timeline');
+events.forEach(ev => {
+  const el = document.createElement('div');
+  const above = !!ev.above;
+  el.className = 'timeline-event ' + (above ? 'above' : 'below');
+  el.setAttribute('data-temple', ev.temple);
+  el.style.left = (ev.position * 100) + '%';
+  el.innerHTML = `
+    <div class="meta"><div class="year">${ev.year}</div><div class="desc">${ev.label}</div></div>
+    <div class="tick"></div>
+    <div class="dot"></div>
+  `;
+  el.addEventListener('click', () => {
+    openTemple(ev.temple);
+  });
+  timeline.appendChild(el);
+});
+
+</script>
+</body>
+</html>
